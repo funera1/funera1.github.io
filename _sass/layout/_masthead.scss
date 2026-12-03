@@ -79,3 +79,27 @@
   border-bottom: 2px solid var(--global-text-color);
   /* No need to repeat pointer-events and cursor here */
 }
+
+// Keep the site title and theme control at opposite ends of the header.
+.profile-nav {
+  min-width: 0;
+
+  .visible-links {
+    display: flex;
+    align-items: center;
+    width: 100%;
+
+    > li {
+      display: block;
+    }
+
+    > li:first-child {
+      margin-right: auto;
+      padding-right: 0.5rem;
+    }
+  }
+
+  #theme-toggle a {
+    margin-left: 0.75rem;
+  }
+}

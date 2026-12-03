@@ -1,0 +1,38 @@
+---
+layout: compress
+---
+{% include base_path %}
+<!doctype html>
+<html lang="{{ page.lang | default: 'en' }}" class="no-js"{% if site.site_theme == 'dark' %} data-theme="dark"{% endif %}>
+  <head>
+    {% include head.html %}
+    <link rel="stylesheet" href="{{ '/assets/css/home.css' | relative_url }}">
+    <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg' | relative_url }}">
+  </head>
+  <body class="home">
+    <a class="home-skip" href="#main">{% if page.lang == 'ja' %}本文へ{% else %}Skip to content{% endif %}</a>
+    <div class="home-shell">
+      <header class="home-header">
+        <a href="{{ '/' | relative_url }}">{{ site.title }}</a>
+      </header>
+      <main id="main" class="home-main">
+        <article>
+          <header class="home-profile">
+            <h1>{{ page.title | escape }}</h1>
+            <nav class="home-contact" aria-label="{% if page.lang == 'ja' %}連絡先・プロフィール{% else %}Contact and profiles{% endif %}">
+              {% if site.author.email %}<a href="mailto:{{ site.author.email | escape }}">Email</a>{% endif %}
+              {% if site.author.github %}<a href="https://github.com/{{ site.author.github | escape }}">GitHub</a>{% endif %}
+              {% if site.author.orcid %}<a href="{{ site.author.orcid | escape }}">ORCID</a>{% endif %}
+            </nav>
+          </header>
+          <div class="home-content page__content">{{ content }}</div>
+        </article>
+      </main>
+      <footer class="home-footer">
+        <span>&copy; {{ site.time | date: '%Y' }} {{ site.name | escape }}</span>
+        <span><a href="https://jekyllrb.com/">Jekyll</a> · <a href="https://academicpages.github.io/">Academic Pages</a></span>
+      </footer>
+    </div>
+    {% include analytics.html %}
+  </body>
+</html>

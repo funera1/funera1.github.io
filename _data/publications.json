@@ -1,0 +1,196 @@
+[
+  {
+    "heading": "Journal Articles",
+    "heading_ja": "学術雑誌論文",
+    "entries": [
+      {
+        "title": "WebAssemblyインタプリタを対象としたランタイム実装中立なチェックポイント・レストア機構",
+        "venue": "Computer Software (日本ソフトウェア科学会)",
+        "sort_date": "2026-10",
+        "authors": "**藤井 大悟**, 松原 克弥, and 中田 裕貴",
+        "details": "October 2026 · Vol. 43, No. 4 · pp. 4_92–4_109",
+        "details_ja": "2026年10月 · 43巻4号 · pp. 4_92–4_109",
+        "pdf": "https://www.jstage.jst.go.jp/article/jssst/43/4/43_4_92/_pdf",
+        "doi": "10.11309/jssst.43.4_92"
+      }
+    ]
+  },
+  {
+    "heading": "Refereed International Conference and Workshop Papers",
+    "heading_ja": "査読付き国際会議・ワークショップ論文",
+    "entries": [
+      {
+        "title": "Seamless Self-Healing in WebAssembly Container Orchestration with Runtime-Neutral Checkpointing",
+        "venue": "13th International Symposium on Computing and Networking Workshops",
+        "sort_date": "2025-11",
+        "venue_abbr": "CANDARW",
+        "venue_year": "2025",
+        "presentation": "oral",
+        "authors": "Katsuya Matsubara, Yuzuki Saito, **Daigo Fujii**, and Yuki Nakata",
+        "details": "November 2025 · Yamagata, Japan",
+        "details_ja": "2025年11月 · Yamagata, Japan",
+        "doi": "10.1109/candarw68385.2025.00013"
+      },
+      {
+        "title": "Stateful VM Migration Among Heterogeneous WebAssembly Runtimes for Efficient Edge-cloud Collaborations",
+        "venue": "7th International Workshop on Edge Systems, Analytics and Networking",
+        "sort_date": "2024-04",
+        "venue_abbr": "EdgeSys",
+        "venue_context": "co-located with EuroSys",
+        "venue_year": "2024",
+        "presentation": "oral",
+        "authors": "**Daigo Fujii**, Katsuya Matsubara, and Yuki Nakata",
+        "details": "April 2024 · Athens, Greece",
+        "details_ja": "2024年4月 · Athens, Greece",
+        "doi": "10.1145/3642968.3654816"
+      }
+    ]
+  },
+  {
+    "heading": "International Posters and Student Research Competitions",
+    "heading_ja": "国際ポスター・学生研究コンペティション",
+    "entries": [
+      {
+        "title": "Runtime-Neutral Checkpoint and Restoration for WebAssembly",
+        "venue": "ACM Student Research Competition at the Symposium on Operating Systems Principles",
+        "sort_date": "2025-10",
+        "venue_abbr": "SRC at SOSP",
+        "venue_year": "2025",
+        "presentation": "poster",
+        "authors": "**Daigo Fujii**",
+        "details": "October 2025 · Seoul, Republic of Korea",
+        "details_ja": "2025年10月 · Seoul, Republic of Korea",
+        "links": [
+          {
+            "label": "Poster",
+            "url": "/files/posters/sosp-2025-src.pdf"
+          }
+        ]
+      },
+      {
+        "title": "A Checkpoint/Restore Mechanism with Interoperability Among Distinctive WebAssembly Interpreters",
+        "venue": "15th ACM SIGOPS Asia-Pacific Workshop on Systems",
+        "sort_date": "2024-09",
+        "venue_abbr": "APSys",
+        "venue_year": "2024",
+        "presentation": "poster",
+        "authors": "**Daigo Fujii**, Katsuya Matsubara, and Yuki Nakata",
+        "details": "September 2024 · Kyoto, Japan",
+        "details_ja": "2024年9月 · Kyoto, Japan",
+        "pdf": "https://apsys2024.github.io/posters/apsys24posters-final73.pdf"
+      }
+    ]
+  },
+  {
+    "heading": "Domestic Conference and Workshop Papers",
+    "heading_ja": "国内会議・ワークショップ論文",
+    "entries": [
+      {
+        "title": "時間確定的な通信に向けたLinuxネットワークスタックの初期的な性能分析",
+        "venue": "情報処理学会 システムソフトウェアとオペレーティング・システム研究会",
+        "sort_date": "2026-05",
+        "venue_year": "2026",
+        "presentation": "oral",
+        "authors": "**藤井 大悟**, 広渕 崇宏, and 深井 貴明",
+        "details": "May 2026",
+        "details_ja": "2026年5月"
+      },
+      {
+        "title": "WebAssemblyコンテナ・オーケストレーションにおける通信状態の異種ランタイム間移送",
+        "venue": "情報処理学会 第37回コンピュータシステム・シンポジウム",
+        "sort_date": "2025-12",
+        "venue_abbr": "ComSys",
+        "venue_year": "2025",
+        "presentation": "oral",
+        "authors": "齊藤 優月, **藤井 大悟**, 松原 克弥, and 中田 裕貴",
+        "details": "December 2025",
+        "details_ja": "2025年12月"
+      },
+      {
+        "title": "WebAssemblyインタプリタを対象としたランタイム実装中立なチェックポイント・レストア機構",
+        "venue": "日本ソフトウェア科学会第42回大会",
+        "sort_date": "2025-09",
+        "venue_year": "2025",
+        "presentation": "oral",
+        "authors": "**藤井 大悟**, 松原 克弥, and 中田 裕貴",
+        "details": "September 2025",
+        "details_ja": "2025年9月",
+        "pdf": "https://jssst.or.jp/files/user/taikai/2025/papers/2c-4-R.pdf"
+      },
+      {
+        "title": "WebAssemblyを用いたMCU-MPUプラットフォーム間ライブマイグレーションの検討",
+        "venue": "情報処理学会・電子情報通信学会 組込み技術とネットワークに関するワークショップ",
+        "sort_date": "2025-03",
+        "venue_abbr": "ETNET",
+        "venue_year": "2025",
+        "presentation": "oral",
+        "authors": "**藤井 大悟**, 木田 至音, and 松原 克弥",
+        "details": "March 2025",
+        "details_ja": "2025年3月"
+      },
+      {
+        "title": "エッジコンピューティングにおけるWebAssemblyマイグレーションを活用した高可用性機能の検討",
+        "venue": "情報処理学会 第36回コンピュータシステム・シンポジウム",
+        "sort_date": "2024-12",
+        "venue_abbr": "ComSys",
+        "venue_year": "2024",
+        "presentation": "poster",
+        "authors": "齊藤 優月, **藤井 大悟**, 松原 克弥, and 中田 裕貴",
+        "details": "December 2024",
+        "details_ja": "2024年12月",
+        "pdf": "https://sigos.ipsj.or.jp/event/comsys2024/posters/ComSys_2024_poster_20.pdf"
+      }
+    ]
+  },
+  {
+    "heading": "Talks",
+    "heading_ja": "講演",
+    "entries": [
+      {
+        "title": "Beyond Portability: Live Migration for Evolving WebAssembly Workloads",
+        "venue": "Japan Community Day at KubeCon + CloudNativeCon Japan",
+        "sort_date": "2025-06",
+        "presentation": "oral",
+        "authors": "Yuki Nakata and **Daigo Fujii**",
+        "details": "June 2025",
+        "details_ja": "2025年6月",
+        "links": [
+          {
+            "label": "Slides",
+            "url": "https://speakerdeck.com/chikuwait/beyond-portability-live-migration-for-evolving-webassembly-workloads"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "heading": "Domestic Posters",
+    "heading_ja": "国内ポスター発表",
+    "entries": [
+      {
+        "title": "リアルタイム処理との共存を目的としたエッジTEE向けセキュアモニタのプリエンプティブ化",
+        "venue": "情報処理学会 第38回コンピュータシステム・シンポジウム",
+        "sort_date": "2026-12",
+        "venue_abbr": "ComSys",
+        "venue_year": "2026",
+        "presentation": "poster",
+        "authors": "**藤井 大悟** and 松原 克弥",
+        "details": "December 2026",
+        "details_ja": "2026年12月"
+      },
+      {
+        "title": "ハードウェアフレームジェネレータを用いたLinuxサーバのレイテンシ分析",
+        "venue": "情報処理学会 第37回コンピュータシステム・シンポジウム",
+        "sort_date": "2025-12",
+        "venue_abbr": "ComSys",
+        "venue_year": "2025",
+        "presentation": "poster",
+        "authors": "**藤井 大悟**, 広渕 崇宏, and 深井 貴明",
+        "details": "December 2025",
+        "details_ja": "2025年12月",
+        "award": "Best Poster Award",
+        "pdf": "https://sigos.ipsj.or.jp/event/comsys2025/posters/ComSys_2025_paper_26.pdf"
+      }
+    ]
+  }
+]

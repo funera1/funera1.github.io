@@ -1,0 +1,24 @@
+  <ul class="publications__list">
+    {% for entry in include.entries %}
+    <li class="publication">
+      <div class="publication__heading">
+        <h4>{{ entry.title | escape }}</h4>
+      </div>
+      <div class="publication__metadata">
+        <span class="publication__venue">{{ entry.venue | escape }}{% if entry.venue_event %} <strong>{{ entry.venue_event | escape }}</strong>{% endif %}{% if entry.venue_abbr %} (<strong>{{ entry.venue_abbr | escape }}</strong>){% endif %}{% if entry.venue_context %}, {{ entry.venue_context | escape }}{% endif %}</span>
+        <span class="publication__details">{% if page.lang == 'ja' %}{{ entry.details_ja | escape }}{% else %}{{ entry.details | escape }}{% endif %}{% if entry.presentation == 'poster' %} · {% if page.lang == 'ja' %}ポスター発表{% else %}Poster{% endif %}{% elsif entry.presentation == 'oral' %} · {% if page.lang == 'ja' %}口頭発表{% else %}Oral{% endif %}{% endif %}</span>
+        {% if entry.pdf or entry.paperurl or entry.doi or entry.github or entry.links %}
+        <span class="publication__links">
+          {% if entry.pdf %}<a href="{{ entry.pdf | relative_url }}">PDF</a>{% elsif entry.paperurl %}<a href="{{ entry.paperurl | relative_url }}">PDF</a>{% endif %}
+          {% if entry.doi %}<a href="{% unless entry.doi contains '://' %}https://doi.org/{% endunless %}{{ entry.doi | escape }}">DOI</a>{% endif %}
+          {% if entry.github %}<a href="{{ entry.github | escape }}">GitHub</a>{% endif %}
+          {% for link in entry.links %}<a href="{{ link.url | relative_url }}">{% if page.lang == 'ja' and link.label_ja %}{{ link.label_ja | escape }}{% else %}{{ link.label | escape }}{% endif %}</a>{% endfor %}
+        </span>
+        {% endif %}
+      </div>
+      {% if entry.authors %}<div class="publication__authors">{{ entry.authors | markdownify }}</div>{% endif %}
+      {% if entry.award %}<p class="publication__award">{{ entry.award | escape }}</p>{% endif %}
+      {% if entry.note %}<p class="publication__note">{{ entry.note | escape }}</p>{% endif %}
+    </li>
+    {% endfor %}
+  </ul>

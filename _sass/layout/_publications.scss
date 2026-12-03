@@ -1,0 +1,66 @@
+.page__content .publications {
+  font-size: 1rem;
+
+  > h2 {
+    font-size: 1.25em;
+    line-height: 1.4;
+  }
+
+  > h3 {
+    margin: 1.75em 0 0.25em;
+    font-size: 1.0625em;
+    line-height: 1.5;
+    font-weight: 600;
+  }
+
+  &__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  .publication {
+    padding: 0.85em 0;
+    border-bottom: 1px solid var(--global-border-color);
+
+    &:last-child { border-bottom: 0; }
+
+    &__heading {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.4em 1.25em;
+
+      h4 {
+        margin: 0;
+        font-size: 1em;
+        line-height: 1.6;
+        font-weight: 600;
+      }
+    }
+
+    &__venue {
+      flex: 0 0 auto;
+      max-width: 38%;
+      font-size: 0.9em;
+      line-height: 1.6;
+      font-weight: 400;
+      text-align: right;
+    }
+
+    &__authors, &__details, &__note, &__award {
+      margin: 0.25em 0 0;
+      font-size: 0.9em;
+      line-height: 1.6;
+    }
+
+    &__authors p { margin: 0; font-size: inherit; }
+    &__details, &__note { color: var(--global-text-color); }
+    &__award { font-weight: 700; }
+  }
+
+  @media (max-width: 600px) {
+    .publication__heading { flex-direction: column; gap: 0.25rem; }
+    .publication__venue { max-width: 100%; text-align: left; }
+  }
+}

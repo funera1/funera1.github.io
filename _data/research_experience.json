@@ -1,0 +1,39 @@
+[
+  {
+    "institution": {
+      "name": {
+        "en": "National Institute of Advanced Industrial Science and Technology (AIST)",
+        "ja": "国立研究開発法人産業技術総合研究所（AIST）"
+      },
+      "url": "https://www.aist.go.jp/"
+    },
+    "role": {
+      "en": "Research Assistant",
+      "ja": "リサーチアシスタント"
+    },
+    "period": {
+      "en": "September 2025 – Present",
+      "ja": "2025年9月 – 現在"
+    },
+    "group": {
+      "name": {
+        "en": "Continuum Computing Architecture Research Group",
+        "ja": "超分散アーキテクチャ研究グループ"
+      },
+      "url": "https://www.ipri.aist.go.jp/ccarg/index.html"
+    },
+    "mentors": [
+      {
+        "name": {
+          "en": "Dr. Takahiro Hirofuchi",
+          "ja": "広渕 崇宏"
+        }
+      }
+    ],
+    "project": null,
+    "summary": {
+      "en": "Investigation of latency characteristics and packet processing interference in Linux network systems in the context of Time-Sensitive Networking (TSN).",
+      "ja": "Time-Sensitive Networking (TSN) に向けたLinuxネットワークシステムの遅延特性およびパケット処理間の干渉の分析"
+    }
+  }
+]

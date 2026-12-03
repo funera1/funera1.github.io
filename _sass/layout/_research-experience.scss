@@ -1,0 +1,66 @@
+// Scoped to the home content so Academic Pages cannot override these sizes.
+body.home .home-content .research-experience {
+  &__entries {
+    display: grid;
+    gap: 24px;
+  }
+
+  .experience {
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+
+    &__institution {
+      margin: 0;
+      padding: 0;
+      border: 0;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.5;
+      a { font-weight: inherit; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+    }
+
+    &__position {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 4px 24px;
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    &__role { font-size: 15px; font-weight: 500; }
+    &__period { font-size: 14px; font-weight: 400; color: var(--home-secondary); text-align: right; }
+
+    &__meta {
+      display: grid;
+      gap: 4px;
+      margin: 12px 0 0;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.5;
+      dt, dd { display: inline; margin: 0; font-size: inherit; }
+      dt { font-weight: 400; }
+      dd { font-weight: 400; }
+      a {
+        font-weight: 400;
+        color: var(--home-experience-link);
+        text-decoration: none;
+        &:hover { text-decoration: underline; }
+      }
+    }
+
+    &__summary {
+      margin: 12px 0 0;
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.6;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .experience__position { flex-direction: column; align-items: flex-start; gap: 4px; }
+    .experience__period { text-align: left; }
+  }
+}

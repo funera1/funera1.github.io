@@ -1,0 +1,6 @@
+{%- assign label = include.item.name[include.lang] | default: include.item.name.en -%}
+{%- if include.item.url -%}
+<a href="{{ include.item.url | escape }}">{{ label | escape }}</a>
+{%- else -%}
+{{ label | escape }}
+{%- endif -%}

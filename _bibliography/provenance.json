@@ -1,0 +1,95 @@
+[
+  {
+    "key": "fujii2026journal",
+    "status": "official-export",
+    "source": "https://www.jstage.jst.go.jp/article/jssst/43/4/43_4_92/_article/-char/ja/",
+    "bibtex_source": null,
+    "retrieved": "2026-12-03"
+  },
+  {
+    "key": "matsubara2025candarw",
+    "status": "official-export",
+    "source": "https://api.crossref.org/works/10.1109/CANDARW68385.2025.00013/transform/application/x-bibtex",
+    "bibtex_source": "https://raw.githubusercontent.com/oss-fun/oss-fun.github.io/master/_bibliography/papers.bib",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "key": "fujii2024edgesys",
+    "status": "official-export",
+    "source": "https://api.crossref.org/works/10.1145/3642968.3654816/transform/application/x-bibtex",
+    "bibtex_source": null,
+    "retrieved": "2026-12-03"
+  },
+  {
+    "key": "fujii2025sosp-src",
+    "status": "user-provided-pending",
+    "source": "https://sigops.org/s/conferences/sosp/2025/src.html",
+    "bibtex_source": null,
+    "retrieved": "2026-12-03"
+  },
+  {
+    "key": "fujii2024apsys-poster",
+    "status": "official-metadata",
+    "source": "https://apsys2024.github.io/posters/apsys24posters-final73.pdf",
+    "bibtex_source": null,
+    "retrieved": "2026-12-03"
+  },
+  {
+    "key": "saito2025comsys",
+    "status": "author-bibtex",
+    "source": "https://ipsj.ixsq.nii.ac.jp/records/2005946",
+    "bibtex_source": "https://raw.githubusercontent.com/oss-fun/oss-fun.github.io/master/_bibliography/papers.bib",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "key": "fujii2025jssst",
+    "status": "author-bibtex",
+    "source": "https://jssst.or.jp/files/user/taikai/2025/proceedings.html",
+    "bibtex_source": "https://raw.githubusercontent.com/oss-fun/oss-fun.github.io/master/_bibliography/papers.bib",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "key": "fujii2025etnet",
+    "status": "author-bibtex",
+    "source": "https://www.sigemb.jp/wordpress/archives/710",
+    "bibtex_source": "https://raw.githubusercontent.com/oss-fun/oss-fun.github.io/master/_bibliography/papers.bib",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "key": "saito2024comsys-poster",
+    "status": "author-bibtex",
+    "source": "https://sigos.ipsj.or.jp/event/comsys2024/",
+    "bibtex_source": "https://raw.githubusercontent.com/oss-fun/oss-fun.github.io/master/_bibliography/papers.bib",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "key": "nakata2025community",
+    "status": "author-bibtex",
+    "source": "https://speakerdeck.com/chikuwait/beyond-portability-live-migration-for-evolving-webassembly-workloads",
+    "bibtex_source": "https://raw.githubusercontent.com/oss-fun/oss-fun.github.io/master/_bibliography/papers.bib",
+    "retrieved": "2026-12-03"
+  },
+  {
+    "key": "fujii2026comsys-tee",
+    "status": "user-provided",
+    "source": null,
+    "bibtex_source": null,
+    "retrieved": "2026-12-03",
+    "note": "Title and authors supplied by the user; replaces the earlier placeholder."
+  },
+  {
+    "key": "fujii2025comsys-latency",
+    "status": "official-metadata",
+    "source": "https://sigos.ipsj.or.jp/event/comsys2025/",
+    "bibtex_source": null,
+    "retrieved": "2026-12-03"
+  },
+  {
+    "key": "fujii2026os-network",
+    "status": "user-provided",
+    "source": null,
+    "bibtex_source": null,
+    "retrieved": "2026-12-03",
+    "note": "Title, authors, and May 2026 event supplied by the user; no DOI or PDF supplied."
+  }
+]

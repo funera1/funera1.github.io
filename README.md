@@ -20,6 +20,117 @@ See more info at https://academicpages.github.io/
 Additional tutorials for working with the Academic Pages template can be found at the following sites:
 - https://jayrobwilliams.com/posts/2020/06/academic-website/
 
+## Managing this site’s bibliography
+
+Edit `_bibliography/publications.bib`. Do not edit `_data/publications.json` or
+`files/bibtex/*.bib` directly: they are generated, retain the existing JSON schema,
+and are committed so GitHub Pages can build without additional Jekyll plugins.
+The English and Japanese pages share the same generated data.
+
+```bash
+python3 -m venv .venv
+.venv/bin/pip install -r scripts/bibliography-requirements.txt
+.venv/bin/python scripts/build_publications.py
+.venv/bin/python scripts/build_publications.py --check
+```
+
+For local Jekyll builds, use the wrapper (with Ruby dependencies installed):
+
+```bash
+BIBLIOGRAPHY_PYTHON=.venv/bin/python sh scripts/site.sh build
+BIBLIOGRAPHY_PYTHON=.venv/bin/python sh scripts/site.sh serve --config _config.yml,_config_docker.yml
+```
+
+Docker also generates the JSON and individual BibTeX files before building/serving:
+
+```bash
+docker compose up --build
+docker compose run --rm jekyll-site sh scripts/site.sh build --config _config.yml,_config_docker.yml
+```
+
+After editing `.bib` while the preview is running, run the generator again (Jekyll
+will see the JSON change), or restart the container. Commit the `.bib`, JSON and
+`files/bibtex/` changes together before pushing to GitHub Pages. The read-only
+`Check bibliography` workflow rejects stale generated output; it does not push or deploy.
+
+Each entry uses standard `title`, `author`, `journal`/`booktitle`, `year`, `month`,
+`doi`, and `url` fields. Optional `pdf`, `github`, `slides`, and `poster` fields produce links. Local poster PDFs can be stored under `files/posters/`.
+The standard `url` field is retained in citations but is not displayed as a website link.
+Use `and` between authors. English names may use `Fujii, Daigo`; Japanese names
+may use `藤井, 大悟`. Your own name is automatically bolded.
+
+Website-only fields:
+
+- `site_group`: one of the six `heading` values in `_bibliography/groups.json`.
+- `site_venue`: full displayed conference or journal name.
+- `site_venue_abbr`: bold abbreviation in parentheses, e.g. `EdgeSys`.
+- `site_venue_event`: bold event name appended without parentheses, e.g. `SOSP`.
+- `site_venue_context`: optional context, e.g. `co-located with EuroSys`.
+- `site_venue_year`: retained venue year metadata; the displayed year appears once in the date line.
+- `site_location`: confirmed event location. Metadata is generated in date, location, volume/issue, journal pages order; Japanese pages use Japanese dates.
+- `site_event_date`: event year/month (`YYYY-MM`); distinguishes event date from publication date.
+- `site_presentation`: set to `oral` or `poster` for a localized presentation label at the end of the metadata line. Conference page numbers remain in BibTeX but are omitted from the website; journal pages remain visible.
+- `site_award`: award text.
+- `site_source`, `site_bib_source`, `site_source_kind`: provenance, not displayed.
+
+Order within each group follows the `.bib` file. The combined domestic section
+is displayed newest first using `site_event_date` (`YYYY-MM`), falling back to
+the BibTeX year/month; use the event date rather than the proceedings publication date. Existing visible categories are
+mapped by `_data/publication_sections.yml`, including the separate Talks section.
+Downloadable BibTeX omits the `site_*` fields.
+
+Research performed on 2026-12-03: three records use official J-STAGE/Crossref
+BibTeX exports, five use author-lab BibTeX, and two are transcribed from official
+poster/program information. Original fetched exports are kept in
+`_bibliography/sources/`; per-entry URLs/status are in `_bibliography/provenance.json`.
+The J-STAGE citation key contained a space, so the working copy uses an ASCII key.
+Japanese author ordering is normalized in the working copy; fetched copies remain intact.
+
+The SOSP 2025 SRC title/authorship still relies on the user’s supplied information;
+an individual public record/BibTeX was not located. Its `site_source_kind` is
+`user-provided-pending`; the SOSP link only verifies the event, not the individual submission.
+The May 2026 OS research meeting entry and the final ComSys 2026 poster title/authors
+were later supplied by the user (`user-provided`). No DOI, PDF, exact date, or venue
+has been inferred for these entries.
+The official ETNET title omits `機構`, so it has been corrected. The journal’s
+volume/issue/pages/DOI are now confirmed by J-STAGE, replacing the old pending note.
+
+Run parser/generator checks with:
+
+```bash
+.venv/bin/python -m unittest discover -s scripts/tests
+```
+
+## Research experience
+
+Edit `_data/research_experience.json`. Entries render on both profile pages in
+array order using `_includes/research-experience.html`. The home-only styles are
+in `_sass/layout/_research-experience.scss`; they share the existing home font,
+content width, section headings, and light/dark color variables.
+
+`institution` contains `name` (`en`/`ja`) and optional `url`. `role`, `period`,
+and optional `summary` contain localized `en`/`ja` strings; missing Japanese
+values fall back to English. `group` and `project` are optional objects in the
+same shape as `institution`. `mentors` is an optional array of these objects,
+allowing a separate URL for each mentor. Use `null`/`[]` or omit optional fields
+to hide their rows. Add another entry for an internship or visiting position.
+Only supplied experience details should be entered; the current start date is
+still a placeholder, and the unconfirmed group/mentors/project are unset.
+
+Example optional fields within an experience entry:
+
+```json
+{
+  "group": {"name": {"en": "Group name", "ja": "グループ名"}, "url": "https://example.org/group"},
+  "mentors": [{"name": {"en": "Mentor name", "ja": "氏名"}, "url": "https://example.org/mentor"}],
+  "project": {"name": {"en": "Project name", "ja": "プロジェクト名"}, "url": "https://example.org/project"}
+}
+```
+
+Dark mode follows the system preference. An explicit `data-theme="dark"` or
+`data-theme="light"` on the root HTML element takes precedence; the existing
+`site_theme: dark` configuration is also honored.
+
 ## Running locally
 
 When you are initially working on your website, it is very useful to be able to preview the changes locally before pushing them to GitHub. To work locally you will need to:

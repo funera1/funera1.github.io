@@ -1,0 +1,162 @@
+// Only the dedicated home layout uses these overrides. Academic Pages remains
+// responsible for base styles; other layouts keep their existing appearance.
+@mixin home-dark-colors {
+  --home-bg: #1c1e22;
+  --home-text: #e5e7eb;
+  --home-secondary: #b5bac3;
+  --home-border: #383c44;
+  --home-link-hover: #a8ccec;
+  --home-experience-link: #7db8e0;
+  color-scheme: dark;
+}
+
+body.home {
+  --home-bg: #fff;
+  --home-text: #252525;
+  --home-secondary: #555;
+  --home-border: #e5e5e5;
+  --home-link-hover: #365d78;
+  --home-experience-link: #176593;
+  color-scheme: light;
+
+  @media (prefers-color-scheme: dark) {
+    @include home-dark-colors;
+  }
+  html[data-theme="dark"] & { @include home-dark-colors; }
+  html[data-theme="light"] & {
+    --home-bg: #fff;
+    --home-text: #252525;
+    --home-secondary: #555;
+    --home-border: #e5e5e5;
+    --home-link-hover: #365d78;
+  --home-experience-link: #176593;
+    color-scheme: light;
+  }
+
+  display: flow-root;
+  min-height: 100vh;
+  margin: 0;
+  padding: 0;
+  background: var(--home-bg);
+  color: var(--home-text);
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Noto Sans JP", Helvetica, Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+    &:hover { color: var(--home-link-hover); }
+    &:focus-visible { outline: 2px solid var(--home-link-hover); outline-offset: 4px; }
+  }
+
+  .home-shell {
+    width: 100%;
+    max-width: 848px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  .home-header {
+    padding: 32px 0 0;
+    font-size: 14px;
+    a { text-decoration: none; }
+  }
+
+  #main.home-main {
+    margin: 0;
+    padding: 48px 0 0;
+    max-width: none;
+    animation: none;
+  }
+  .home-profile h1 {
+    margin: 0 0 12px;
+    font-size: 34px;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+  }
+
+  .home-contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 20px;
+    margin-bottom: 22px;
+    font-size: 14px;
+  }
+
+  .home-content {
+    overflow-wrap: anywhere;
+    h2, h3, h4 { display: block; border: 0; padding: 0; }
+    h2 { margin: 48px 0 24px; font-size: 26px; line-height: 1.3; font-weight: 700; }
+    h3 { margin: 32px 0 16px; font-size: 20px; line-height: 1.4; font-weight: 600; }
+    p, li, dl { font-size: inherit; }
+    p { margin: 0 0 16px; }
+    ul { padding-left: 22px; margin: 0 0 20px; }
+    li { margin-bottom: 4px; }
+
+    .publications {
+      font-size: 16px;
+      > h2 { margin: 48px 0 24px; font-size: 26px; line-height: 1.3; font-weight: 700; }
+      > h3 {
+        margin: 32px 0 16px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--home-border);
+        font-size: 20px;
+        line-height: 1.4;
+        font-weight: 600;
+      }
+      &__list { padding: 0; margin: 0; list-style: none; }
+
+      .publication {
+        margin: 0 0 20px;
+        &:last-child { margin-bottom: 0; }
+        padding: 0;
+        border: 0;
+        background: none;
+        box-shadow: none;
+        &__heading { display: block; }
+        &__heading h4 { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.5; }
+        &__metadata { display: block; margin-top: 4px; font-size: 14px; line-height: 1.5; }
+        &__venue { flex: 0 1 auto; min-width: 0; max-width: 100%; text-align: left; font-size: inherit; font-weight: 400; line-height: inherit; }
+        &__type { font-size: 13px; font-weight: 400; color: var(--home-secondary); }
+        &__details { display: block; margin: 4px 0 0; font-size: 13px; font-weight: 400; color: var(--home-secondary); }
+        &__links { display: flex; margin-top: 4px; flex-wrap: wrap; gap: 12px; }
+        &__authors, &__note, &__award { margin: 5px 0 0; font-size: 14px; line-height: 1.55; color: var(--home-secondary); }
+        &__authors { margin-top: 2px; font-weight: 400; line-height: 1.5; }
+        &__authors p { margin: 0; font-size: inherit; }
+        &__authors strong { font-weight: 700; color: var(--home-text); }
+        &__award { font-weight: 600; color: var(--home-text); }
+      }
+    }
+  }
+
+  .home-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+    margin: 64px 0 28px;
+    font-size: 13px;
+    color: var(--home-secondary);
+    a { text-decoration: none; }
+  }
+
+  .home-skip {
+    position: absolute;
+    left: 24px;
+    top: -100px;
+    &:focus { top: 8px; background: var(--home-bg); z-index: 1; }
+  }
+
+  @media (max-width: 600px) {
+    .home-shell { padding: 0 20px; }
+    .home-header { padding-top: 24px; }
+    #main.home-main { padding-top: 32px; }
+    .home-footer { margin-top: 48px; flex-direction: column; }
+  }
+}

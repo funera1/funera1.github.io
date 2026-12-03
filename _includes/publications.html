@@ -1,0 +1,20 @@
+<section class="publications" aria-labelledby="publications-heading">
+  <h2 id="publications-heading">{% if page.lang == 'ja' %}論文・発表{% else %}Publications and Presentations{% endif %}</h2>
+  {% for section in site.data.publication_sections %}
+  <h3>{% if page.lang == 'ja' %}{{ section.heading_ja }}{% else %}{{ section.heading }}{% endif %}</h3>
+  {% assign entries = '' | split: ',' %}
+  {% for source in section.sources %}
+    {% assign group = site.data.publications | where: 'heading', source | first %}
+    {% assign entries = entries | concat: group.entries %}
+  {% endfor %}
+  {% if section.sort_by %}
+    {% assign entries = entries | sort: section.sort_by | reverse %}
+  {% endif %}
+  {% include publication-list.html entries=entries %}
+  {% endfor %}
+</section>
+<section class="publications" aria-labelledby="talks-heading">
+  <h2 id="talks-heading">{% if page.lang == 'ja' %}講演{% else %}Talks{% endif %}</h2>
+  {% assign talks = site.data.publications | where: 'heading', 'Talks' | first %}
+  {% include publication-list.html entries=talks.entries %}
+</section>

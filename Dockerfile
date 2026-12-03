@@ -5,8 +5,16 @@ FROM ruby:3.2
 RUN apt-get update && apt-get install -y \
     build-essential \
     nodejs \
+    python3 \
+    python3-venv \
     && rm -rf /var/lib/apt/lists/*
 
+
+# Keep BibTeX parsing outside Jekyll so GitHub Pages can use generated JSON.
+COPY scripts/bibliography-requirements.txt /tmp/bibliography-requirements.txt
+RUN python3 -m venv /opt/bibliography && \
+    /opt/bibliography/bin/pip install --no-cache-dir -r /tmp/bibliography-requirements.txt
+ENV BIBLIOGRAPHY_PYTHON=/opt/bibliography/bin/python
 
 # Create a non-root user with UID 1000
 RUN groupadd -g 1000 vscode && \
@@ -32,4 +40,4 @@ RUN gem install bundler:2.3.26
 RUN bundle install
 
 # Command to serve the Jekyll site
-CMD ["jekyll", "serve", "-H", "0.0.0.0", "-w", "--config", "_config.yml,_config_docker.yml"]
+CMD ["sh", "scripts/site.sh", "serve", "-H", "0.0.0.0", "-w", "--config", "_config.yml,_config_docker.yml"]

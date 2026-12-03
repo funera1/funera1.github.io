@@ -1,0 +1,19 @@
+# Presentation groups over the BibTeX-generated JSON schema.
+- heading: Journals
+  heading_ja: 学術雑誌論文
+  sources:
+    - Journal Articles
+- heading: Conferences and Workshops
+  heading_ja: 国際会議・ワークショップ
+  sources:
+    - Refereed International Conference and Workshop Papers
+- heading: International Posters
+  heading_ja: 国際ポスター発表
+  sources:
+    - International Posters and Student Research Competitions
+- heading: Domestic Publications and Presentations
+  sort_by: sort_date
+  heading_ja: 国内論文・発表
+  sources:
+    - Domestic Conference and Workshop Papers
+    - Domestic Posters
